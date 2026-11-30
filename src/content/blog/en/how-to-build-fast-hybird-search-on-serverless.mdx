@@ -14,7 +14,7 @@ import UrlCard from '~/components/UrlCard.astro';
 	description="Slax Reader is fully open source, front end and back end, and both are built deep on the Cloudflare ecosystem."
 />
 
-This post is about how we danced on a tightrope: rewriting and optimizing the project until the search API takes only 1.5–2 seconds, back-end request P99 latency dropped sharply, and our fragile D1 got a whole new lease on life. We did not replace a single algorithm along the way: BM25, vector search and RRF are all still there. What made the difference was putting a few Cloudflare capabilities in the right places: Placement to pin execution regions, Service Bindings for cross-region parallelism, D1 query plans, the lifecycle of WASM inside a Durable Object, and per-Worker bundle sizes.
+TL;DR: Slax Reader is built on a serverless architecture, and its hybrid search runs entirely on Cloudflare Workers infrastructure, including D1, Vectorize and Durable Objects. This round of work used Cloudflare's latest features to optimize the whole request path: search latency dropped from 2–14 seconds to 1.5–2 seconds, and back-end API latency dropped from 293 ms to 222 ms at P50 and from 1,552 ms to 369 ms at P90.
 
 ## How the first version worked
 
@@ -241,7 +241,7 @@ Below are medians from 7 local runs of `wrangler check startup`. The numbers are
 | Objects | 23 ms | 4.0 MiB |
 | Vector | — | 44.8 KiB |
 
-After these changes, back-end latency held steady at P50 247 ms and P90 368 ms. Cause for celebration.
+After these changes, back-end latency held steady at P50 222 ms and P90 369 ms. Cause for celebration.
 
 ### Moving vector search to the US
 
@@ -317,6 +317,6 @@ Matching up the logs from the Edge, AI and Vector Workers request by request aft
 
 I like to tinker, but until now I had always believed that doing something as complex as hybrid search well on serverless, with both performance and stability, was close to impossible. External dependencies, algorithms, the flow itself, latency: any one of them could get in the way. Getting it both fast and stable seemed almost impossible without a traditional long-running back-end service.
 
-But this round of search optimization also brought overall back-end latency down to P50 240 ms / P90 368 ms. The recipe of SQLite D1, BM25, vector search and RRF didn't change. Tuning where Placement should put things, tuning where Jina and Vectorize should run, optimizing the D1 full-text SQL, and tracking down the Jieba memory leak made a huge difference to the whole back end. A project really does need someone to keep looking back and keep polishing it, to stay alive.
+But this round of search optimization also brought overall back-end latency down to P50 222 ms / P90 369 ms. The recipe of SQLite D1, BM25, vector search and RRF didn't change. Tuning where Placement should put things, tuning where Jina and Vectorize should run, optimizing the D1 full-text SQL, and tracking down the Jieba memory leak made a huge difference to the whole back end. A project really does need someone to keep looking back and keep polishing it, to stay alive.
 
 (The first version's CTE wasn't wrong, either. When there were few articles, it really did save a lot in scan costs. It's just that as more and more data accumulated, the old trade-off had to be recalculated.)

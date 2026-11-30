@@ -14,7 +14,7 @@ import UrlCard from '~/components/UrlCard.astro';
 	description="Slax Reader 是全栈开源的产品，前后端均深度基于 Cloudflare 生态优化"
 />
 
-这篇文章讲的是我们如何在钢丝绳上跳舞，把项目重写优化到搜索接口只需要 1.5 ~ 2 秒、后端请求耗时 P99 大幅度下降，同时让脆弱的 D1 彻底焕发新生。整个过程里没有换掉任何一个算法，BM25、向量检索和 RRF 都还在。真正起作用的，是把 Cloudflare 的几个能力用对了位置：Placement 固定执行区域、Service Binding 跨区并行、D1 的查询计划、Durable Object 里的 WASM 生命周期，以及按 Worker 拆分的打包体积。
+TLDR：Slax Reader 是 Serverless 架构，混合搜索都运行在 Cloudflare Worker 相关基建上，包括 D1、Vectorize、Durable Object 等。这次借助 Cloudflare 最新的特性做了全链路优化，搜索耗时从 2～14 秒降到 1.5～2 秒，后端 API 耗时 P50 从 293 ms 降到 222 ms，P90 从 1,552 ms 降到 369 ms。
 
 ## 第一版是怎么做的
 
@@ -241,7 +241,7 @@ Worker B 的 Workers Cache
 | Objects | 23 ms | 4.0 MiB |
 | Vector | — | 44.8 KiB |
 
-修改完后，后端的耗时几乎很稳定的维持在P50 247ms，P90 368ms，喜大普奔。
+修改完后，后端的耗时几乎很稳定的维持在 P50 222ms，P90 369ms，喜大普奔。
 
 ### 向量检索改到美国执行
 
@@ -317,7 +317,7 @@ Worker B 的 Workers Cache
 
 我是一个爱折腾的人，但在此之前，我一直都觉得 Serverless 要做好混合搜索这种复杂的接口，是几乎不可能兼顾到性能跟稳定性的，外部依赖、算法、流程、延迟等等，任何环节都可能是拦路虎。真要做到既快又稳，除了传统的常驻后端服务，几乎很难做到。
 
-但这次优化搜索接口，还顺便优化后端的耗时，做到P50 240ms / P90 368ms。SQLite D1、BM25、向量检索、RRF 配方不变，调试 Placement 最佳位置、调试 Jina 和 Vectorize 最佳位置、D1 的全文查询 SQL 优化、Jieba 内存泄露排查就让整个后端的提升巨大。果然项目还是要有人不断往回看，不断打磨，才能维持他的活力。
+但这次优化搜索接口，还顺便优化后端的耗时，做到 P50 222ms / P90 369ms。SQLite D1、BM25、向量检索、RRF 配方不变，调试 Placement 最佳位置、调试 Jina 和 Vectorize 最佳位置、D1 的全文查询 SQL 优化、Jieba 内存泄露排查就让整个后端的提升巨大。果然项目还是要有人不断往回看，不断打磨，才能维持他的活力。
 
 ## 头回过来
 
