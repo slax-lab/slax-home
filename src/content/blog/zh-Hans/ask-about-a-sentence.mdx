@@ -1,0 +1,52 @@
+---
+title: "问一句话，不该比读懂它还累"
+description: "在 Slax Reader 里读英文文章时，问 Chat 一个词、一句话或一段话，现在只需要一个很小的操作。"
+pubDate: 2026-12-19T00:00:00.000Z
+tags: ['reader', 'chat', 'reading']
+product: reader
+author: 'alex'
+---
+
+最近我在 Slax Reader 里读 Anthropic 的一份报告，[《How employment is changing at Anthropic》](https://www.anthropic.com/research/anthropic-employment)，讲 AI 怎样改变了这家公司的招聘和工作方式。报告不长，但对我这个非英语母语的读者来说，有好几处读到一半就卡住了。
+
+卡住了就问 Chat，这个习惯我早就有了。麻烦在问之前的那一步：浏览器的选择是一个字符一个字符地走，我要把鼠标精确拖到句首，再精确拖到句尾。我还有点小强迫症，非要把句号也选上，选不齐就重来。
+
+问题本身很小，操作却很重。这次更新就是为了让这一步变轻。
+
+## 问一个词，自动带上整句
+
+> Around a third of ML and a fifth of **SWE managers** reported hiring less due to AI.
+
+我不知道 SWE manager 是什么角色。只拿这两个词去问，AI 只能给一个词典式的解释，可我想知道的是它在这句话里的意思。所以以前即使只问一个词，我也会把整句小心翼翼地拖下来，一起交给 Chat。
+
+现在只选 “SWE managers”，点 Chat，引用里会自动补全整句，选中的部分用淡色底标出。AI 收到的选中内容和所在句子是分开标注的，所以它知道你问的是这两个词。
+
+![Chat 引用里补全了整句，SWE managers 用淡色底标出](/reader/images/blog/ask-about-a-sentence/zh/1-chat-quote.png)
+
+## 选一整句：按住 Option 点一下
+
+> Individual contributors orchestrating teams of agents look more like managers in terms of the knowledge they need and the interdependencies in their work.
+
+这句话的每个词我都认识，读完却说不清它在讲什么。尤其是 “in terms of the knowledge they need”，到底指什么知识？我盯着它看了好一会儿，最后决定把整句拿去问。
+
+按住 Option（Windows 和 Linux 上是 Alt），鼠标下的句子会出现淡绿色预览。点一下就能选中整句，句号也包含在内。
+
+<video src="/reader/images/blog/ask-about-a-sentence/zh/2-option-click.mp4" style={{ width: "100%", height: "auto" }} autoplay loop muted playsinline aria-label="按住 Option 出现整句预览，单击选中整句"></video>
+
+## 选几句：按住 Option 拖过去
+
+> Anthropic has expanded rapidly. But it has hired less per dollar of revenue than an earlier generation of large tech companies. At five years old, Anthropic takes in between 2–4 times as much revenue per employee as Meta and Google as they crested in their own rapid growth.
+
+这一段最让我头疼。单看每一句都差不多能懂，放在一起就乱了：谁和谁比？比的是什么时候的 Meta 和 Google？“crested” 又是在说什么？只问其中一句，是问不清楚的。
+
+按住 Option，从第一句随便哪里拖到第三句随便哪里。选区会以整句为单位扩展，两端不用对准。
+
+<video src="/reader/images/blog/ask-about-a-sentence/zh/3-option-drag.mp4" style={{ width: "100%", height: "auto" }} autoplay loop muted playsinline aria-label="按住 Option 拖动，选区按整句扩展到三句"></video>
+
+## 不用记
+
+拖选时，工具栏下方会提示这两个操作。
+
+![拖选时工具栏下方的小技巧提示](/reader/images/blog/ask-about-a-sentence/zh/4-hint.png)
+
+[打开 Slax Reader](https://r.slax.com/)，挑一篇正在读的文章试试。

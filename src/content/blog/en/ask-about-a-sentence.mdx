@@ -1,0 +1,52 @@
+---
+title: "Asking about a sentence shouldn't be harder than reading it"
+description: "In Slax Reader, asking Chat about a word, a sentence, or a whole passage now takes one small move."
+pubDate: 2026-12-19T00:00:00.000Z
+tags: ['reader', 'chat', 'reading']
+product: reader
+author: 'alex'
+---
+
+I've been reading Anthropic's report [*How employment is changing at Anthropic*](https://www.anthropic.com/research/anthropic-employment) in Slax Reader. It covers how AI has changed hiring and day-to-day work at the company. The report isn't long, but English isn't my first language, and I got stuck more than once.
+
+When I get stuck, I ask Chat. The annoying part comes before that. Browser selection moves one character at a time, so I have to drag from exactly the start of the sentence to exactly the end. I'm also a little obsessive about getting the period in. If I miss it, I start over.
+
+The question is small, but getting it to Chat takes real effort. This update makes that step lighter.
+
+## Ask about a word, and the sentence comes with it
+
+> Around a third of ML and a fifth of **SWE managers** reported hiring less due to AI.
+
+I didn't know what an SWE manager does. If I ask about those two words alone, I get a dictionary answer. What I want to know is what they mean in this sentence. So even for a single word, I used to carefully drag out the whole sentence and send it along.
+
+Now I select just "SWE managers" and click Chat. The quote expands to the full sentence, and my selection is shaded. The AI receives the selection and its sentence as separate, labeled parts, so it knows which part you're asking about.
+
+![The Chat quote expands to the full sentence, with SWE managers shaded](/reader/images/blog/ask-about-a-sentence/en/1-chat-quote.png)
+
+## Select a sentence: hold Option and click
+
+> Individual contributors orchestrating teams of agents look more like managers in terms of the knowledge they need and the interdependencies in their work.
+
+I knew every word in this sentence and still couldn't say what it meant. "In terms of the knowledge they need" — which knowledge? I stared at it for a while, then decided to ask about the whole thing.
+
+Hold Option (Alt on Windows and Linux), and the sentence under your cursor gets a light green preview. Click, and the whole sentence is selected, period included.
+
+<video src="/reader/images/blog/ask-about-a-sentence/en/2-option-click.mp4" style={{ width: "100%", height: "auto" }} autoplay loop muted playsinline aria-label="Holding Option previews the sentence; a click selects it"></video>
+
+## Select several sentences: hold Option and drag
+
+> Anthropic has expanded rapidly. But it has hired less per dollar of revenue than an earlier generation of large tech companies. At five years old, Anthropic takes in between 2–4 times as much revenue per employee as Meta and Google as they crested in their own rapid growth.
+
+This one gave me the most trouble. Each sentence almost made sense on its own. Together, I lost track. Who is being compared with whom? Meta and Google at what point in their history? And what does "crested" mean here? Asking about any one of these sentences alone wouldn't get me an answer.
+
+Hold Option and drag from anywhere in the first sentence to anywhere in the third. The selection grows a whole sentence at a time, so neither end has to be precise.
+
+<video src="/reader/images/blog/ask-about-a-sentence/en/3-option-drag.mp4" style={{ width: "100%", height: "auto" }} autoplay loop muted playsinline aria-label="Holding Option and dragging grows the selection one sentence at a time"></video>
+
+## Nothing to memorize
+
+When you drag-select, a tip under the toolbar shows you both moves.
+
+![The tip under the selection toolbar](/reader/images/blog/ask-about-a-sentence/en/4-hint.png)
+
+[Open Slax Reader](https://r.slax.com/) and try it on whatever you're reading.
